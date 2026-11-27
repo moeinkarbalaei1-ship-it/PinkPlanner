@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17131b"><title>برنامه‌ریز شخصی</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar"><span class="eyebrow">برنامه‌ریز شخصی</span><button class="icon-btn" id="settingsBtn" aria-label="تنظیمات">⚙</button></header>
+  <section class="welcome panel">
+    <div><p class="muted">روزت رو با آرامش شروع کن</p><h1 id="userName">دوست من <span>♡</span></h1><p id="todayLabel" class="muted"></p></div>
+    <button class="text-btn" id="renameBtn">تغییر نام</button>
+  </section>
+  <section class="week panel" aria-label="انتخاب روز"><div class="section-head"><h2>برنامه هفته</h2><button class="text-btn" id="todayBtn">امروز</button></div><div id="weekDays" class="week-days"></div></section>
+  <section class="progress panel"><div class="section-head"><h2>کارهای امروز</h2><span id="progressText" class="pink">۰٪</span></div><div class="progress-track"><div id="progressBar"></div></div><p id="taskCount" class="muted small"></p></section>
+  <main class="panel tasks-panel"><div class="section-head"><h2 id="selectedDateTitle">کارها</h2><button class="primary-btn" id="addTaskBtn">＋ کار جدید</button></div><div id="taskList" class="task-list"></div><div id="emptyState" class="empty"><span>♡</span><p>هنوز کاری برای این روز ثبت نکردی.</p><p class="muted small">با افزودن اولین کار، برنامه‌ات رو بساز.</p></div></main>
+  <section class="panel notes-panel"><div class="section-head"><h2>یادداشت‌های من</h2><span class="muted small">برای همین روز</span></div><textarea id="dayNote" rows="4" placeholder="هر چیزی که دوست داری اینجا بنویس..."></textarea><div class="save-row"><span id="noteSaved" class="muted small">ذخیره خودکار</span><button id="saveNoteBtn" class="text-btn">ذخیره یادداشت</button></div></section>
+  <footer>قدم‌های کوچیک، پیشرفت‌های قشنگ ♡</footer>
+</div>
+<dialog id="taskDialog"><form id="taskForm"><div class="dialog-head"><h2 id="dialogTitle">افزودن کار</h2><button type="button" class="icon-btn" id="closeTaskDialog">×</button></div><label>عنوان کار<input id="taskTitle" maxlength="120" required placeholder="مثلاً مطالعه زبان"></label><div class="time-grid"><label>ساعت شروع<input id="taskStart" type="time" required></label><label>ساعت پایان<input id="taskEnd" type="time" required></label></div><label class="check-label"><input id="taskReminder" type="checkbox"> برای این کار یادآوری فعال باشد</label><p class="muted small">یادآوری در زمان اجرای برنامه بررسی می‌شود. برای اعلان، اجازه مرورگر لازم است.</p><div class="dialog-actions"><button class="primary-btn" type="submit">ذخیره کار</button><button class="secondary-btn" type="button" id="cancelTask">انصراف</button></div></form></dialog>
+<dialog id="nameDialog"><form id="nameForm"><div class="dialog-head"><h2>اسم انگلیسی‌ات رو بنویس</h2><button type="button" class="icon-btn" id="closeNameDialog">×</button></div><label>نام به انگلیسی<input id="nameInput" maxlength="40" required placeholder="Your name" dir="ltr"></label><div class="dialog-actions"><button class="primary-btn" type="submit">ذخیره</button><button class="secondary-btn" type="button" id="cancelName">انصراف</button></div></form></dialog>
+<dialog id="settingsDialog"><div class="dialog-head"><h2>تنظیمات</h2><button class="icon-btn" id="closeSettings">×</button></div><div class="settings-list"><button id="notificationsBtn" class="secondary-btn">فعال‌سازی اعلان‌ها</button><button id="clearDayBtn" class="secondary-btn">پاک کردن اطلاعات این روز</button><button id="clearAllBtn" class="danger-btn">پاک کردن تمام اطلاعات</button></div><p class="muted small">اطلاعات این نسخه فقط در همین مرورگر و دستگاه ذخیره می‌شود.</p></dialog>
+<script src="app.js"></script>
+</body></html>
